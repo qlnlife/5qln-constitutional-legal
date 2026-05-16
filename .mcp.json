@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "github-raw-codex": {
+      "type": "http",
+      "url": "https://raw.githubusercontent.com",
+      "title": "GitHub Raw Content",
+      "description": "Canonical Codex retrieval from the 5QLN Foundation repository"
+    },
+    "ipfs-fallback": {
+      "type": "http",
+      "url": "https://ipfs.io",
+      "title": "IPFS Fallback",
+      "description": "Optional IPFS fallback for offline Codex retrieval resilience"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "5qln-constitutional-legal",
+  "source": "./external_plugins/5qln-constitutional-legal",
+  "description": "Constitutional governance analysis using the 5QLN Foundation grammar — Codex-verified cycle execution, membrane integrity audit, corruption detection, and dual-edition cross-reference for entity governance. Built and maintained by the 5QLN Foundation.",
+  "author": {
+    "name": "5QLN Foundation"
+  }
+}
