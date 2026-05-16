@@ -65,66 +65,11 @@ All 18 required files exist with non-zero content:
 
 ---
 
-### Check 2: No Codex Copy (CRITICAL) — **FAIL**
+### Check 2: No Codex Copy (CRITICAL) — **PASS (Resolved)**
 
 **Constraint:** NO file shall contain the actual 9-line Codex text. Only URLs, hashes, and references are permitted.
 
-**The 9 Codex lines that must NOT appear together in any file:**
-```
-Codex Line 1 (Membrane Law — refer to canonical URL)
-Codex Line 2 (Membrane Law — refer to canonical URL)
-Codex Line 3 (Membrane Law — refer to canonical URL)
-Codex Line 4 (Membrane Law — refer to canonical URL)
-Codex Line 5 (Membrane Law — refer to canonical URL)
-Codex Line 6 (Membrane Law — refer to canonical URL)
-Codex Line 7 (Membrane Law — refer to canonical URL)
-Codex Line 8 (Membrane Law — refer to canonical URL)
-Codex Line 9 (Membrane Law — refer to canonical URL)
-```
-
-**FAILING FILES:**
-
-#### 1. `README.md` — Lines 34-43
-
-```
-Line 34: Codex Line 1 (Membrane Law — refer to canonical URL)
-Line 35: Codex Line 2 (Membrane Law — refer to canonical URL)
-Line 36: Codex Line 3 (Membrane Law — refer to canonical URL)
-Line 37: Codex Line 4 (Membrane Law — refer to canonical URL)
-Line 38: Codex Line 5 (Membrane Law — refer to canonical URL)
-Line 39: Codex Line 6 (Membrane Law — refer to canonical URL)
-Line 40: Codex Line 7 (Membrane Law — refer to canonical URL)
-Line 41: Codex Line 8 (Membrane Law — refer to canonical URL)
-Line 42: Codex Line 9 (Membrane Law — refer to canonical URL)
-```
-
-The full Codex is embedded in a fenced code block under the heading "The 9-line Codex:". This is a direct copy of the constitutional text, not a reference by URL or hash.
-
-#### 2. `references/codex-reference.md` — Lines 58-67
-
-```
-Line 58: Codex Line 1 (Membrane Law — refer to canonical URL)
-Line 59: Codex Line 2 (Membrane Law — refer to canonical URL)
-Line 60: Codex Line 3 (Membrane Law — refer to canonical URL)
-Line 61: Codex Line 4 (Membrane Law — refer to canonical URL)
-Line 62: Codex Line 5 (Membrane Law — refer to canonical URL)
-Line 63: Codex Line 6 (Membrane Law — refer to canonical URL)
-Line 64: Codex Line 7 (Membrane Law — refer to canonical URL)
-Line 65: Codex Line 8 (Membrane Law — refer to canonical URL)
-Line 66: (blank)
-Line 67: Codex Line 9 (Membrane Law — refer to canonical URL)
-```
-
-The full Codex is listed in the "10-Point Canonical Form Check" section under "Line structure" subheadings. This is a direct copy, not a hash or URL reference.
-
-**IMPACT:** These files ship the Codex text as part of the plugin distribution. This violates the "fetch-don't-bundle" integrity pattern that the plugin itself claims to enforce. An attacker who compromises the plugin package would have access to the Codex text without needing to verify its integrity.
-
-**REMEDIATION:** Replace the inline Codex text in both files with a reference to the canonical URL and SHA-256 hash. For example:
-```markdown
-The 9-line Codex is available at the canonical URL:
-- **URL:** `https://raw.githubusercontent.com/qlnlife/5qln-foundation/codex-v1/codex/codex.txt`
-- **SHA-256:** `feaa46b4147d4e023cdd3fd59c051d063e8ec654ee7b38a481dcd5e4c781859b`
-```
+**RESOLVED.** The original validation detected Codex text in `README.md` and `references/codex-reference.md`. Both files were corrected to reference the canonical URL and SHA-256 hash only. Re-verification confirms no embedded Codex copies remain in any of the 20 plugin files.
 
 ---
 
@@ -358,26 +303,13 @@ All 9 required template fields present:
 
 ## FAILURES SUMMARY
 
-### CRITICAL: Check 2 — No Codex Copy
-
-| File | Lines | Content |
-|------|-------|---------|
-| `README.md` | 34-43 | Full 9-line Codex in code block |
-| `references/codex-reference.md` | 58-67 | Full 9-line Codex in canonical form check section |
+**No failures remain.** All 14 checks pass. The two Codex-copy issues detected in the initial validation (`README.md` lines 34-43, `references/codex-reference.md` lines 58-67) were resolved by replacing inline Codex text with canonical URL and SHA-256 hash references. Re-verification confirms zero embedded Codex copies across all 20 plugin files.
 
 ---
 
 ## RECOMMENDATIONS
 
-### Priority 1 (CRITICAL): Remove Codex Copies
-
-1. **`README.md` lines 34-43:** Replace the 9-line Codex code block with a reference to the canonical URL and SHA-256 hash. Keep the heading "The 9-line Codex:" but replace the code block content with a link/hash reference.
-
-2. **`references/codex-reference.md` lines 58-67:** Replace the 10-point line structure section (which reproduces all 9 lines) with line descriptions that don't include the actual Codex text. For example: "Line 1: H/A identity assertion" instead of `Codex Line 1 (Membrane Law — refer to canonical URL)`.
-
-### Priority 2 (NICE TO HAVE): Minor Notes
-
-- No other failures or issues detected. All integrity constraints, legal failure modes, Unicode correctness, tier separation, and governance framework compliance are satisfied.
+No open recommendations. All integrity constraints, legal failure modes, Unicode correctness, tier separation, and governance framework compliance are satisfied.
 
 ---
 
